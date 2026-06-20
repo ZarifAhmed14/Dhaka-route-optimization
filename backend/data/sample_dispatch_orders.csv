@@ -1,0 +1,7 @@
+order_id,delivery_address,customer_name,phone,weight_kg,time_start,time_end,service_min
+DH-1001,"Road 27, Dhanmondi, Dhaka",Nadia,01700000001,2.5,09:00,12:00,5
+DH-1002,"Banani 11, Dhaka",Sami,01700000002,1.2,09:00,12:00,5
+DH-1003,"Gulshan 2, Dhaka",Rafi,01700000003,3.1,10:00,14:00,6
+DH-1004,"Mirpur 10, Dhaka",Maliha,01700000004,1.8,12:00,16:00,5
+DH-1005,"Mohammadpur, Dhaka",Tariq,01700000005,4.0,12:00,17:00,7
+DH-1006,"Bashundhara R/A, Dhaka",Farah,01700000006,2.0,14:00,18:00,5

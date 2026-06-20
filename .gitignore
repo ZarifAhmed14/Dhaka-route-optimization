@@ -1,0 +1,14 @@
+.env
+.env.local
+.venv/
+node_modules/
+dist/
+.output/
+.tanstack/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.db
+*.db-*
+backend/data/cache/
+frontend/test-results/

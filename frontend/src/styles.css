@@ -1,0 +1,149 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Dhaka Route Optimizer — night-ops control room design tokens.
+ * Numbers in mono. Two animations only: route dash-flow + hex pulse.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-amber: var(--amber);
+  --color-teal: var(--teal);
+  --color-coral: var(--coral);
+  --color-mist: var(--mist);
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Brand tokens */
+  --ink: #161b22;
+  --panel: #1f2630;
+  --amber: #e8a33d;
+  --teal: #3fae9b;
+  --coral: #e0654f;
+  --mist: #a8b3c2;
+
+  /* Semantic mappings — app is dark by default */
+  --background: var(--ink);
+  --foreground: #e6ebf2;
+  --card: var(--panel);
+  --card-foreground: #e6ebf2;
+  --popover: var(--panel);
+  --popover-foreground: #e6ebf2;
+  --primary: var(--amber);
+  --primary-foreground: #161b22;
+  --secondary: #2a323e;
+  --secondary-foreground: #e6ebf2;
+  --muted: #2a323e;
+  --muted-foreground: var(--mist);
+  --accent: #2a323e;
+  --accent-foreground: #e6ebf2;
+  --destructive: var(--coral);
+  --destructive-foreground: #161b22;
+  --border: #2c3441;
+  --input: #2c3441;
+  --ring: var(--amber);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { background-color: var(--color-background); color: var(--color-foreground); }
+  body { font-family: var(--font-body); }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0; }
+
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+  }
+}
+
+/* Leaflet dark-tile tweaks */
+.leaflet-container {
+  background: var(--ink);
+  font-family: var(--font-body);
+}
+.leaflet-tile-pane { filter: brightness(0.7) saturate(0.7) hue-rotate(180deg) invert(0.92); }
+.leaflet-control-attribution {
+  background: rgba(31, 38, 48, 0.85) !important;
+  color: var(--mist) !important;
+}
+.leaflet-control-attribution a { color: var(--amber) !important; }
+.leaflet-control-zoom a {
+  background: var(--panel) !important;
+  color: var(--foreground) !important;
+  border-color: var(--border) !important;
+}
+
+/* === Signature animation 1: route polyline dash-flow === */
+@keyframes route-dash-flow {
+  to { stroke-dashoffset: -24; }
+}
+.route-flow {
+  stroke-dasharray: 10 6;
+  animation: route-dash-flow 1.2s linear infinite;
+}
+
+/* === Signature animation 2: high-demand hex pulse === */
+@keyframes hex-pulse {
+  0%, 100% { fill-opacity: 0.32; }
+  50% { fill-opacity: 0.55; }
+}
+.hex-pulse {
+  animation: hex-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-flow { animation: none; stroke-dasharray: none; }
+  .hex-pulse { animation: none; fill-opacity: 0.55; }
+}
+
+/* === Print: hide app chrome, show only the printable summary === */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  body > *:not(#print-root) { /* fallback no-op */ }
+  /* Hide everything that isn't inside #print-summary */
+  body * { visibility: hidden !important; }
+  #print-summary, #print-summary * { visibility: visible !important; }
+  #print-summary {
+    position: absolute; inset: 0; display: block !important;
+    background: #fff; color: #000; padding: 0;
+  }
+}
